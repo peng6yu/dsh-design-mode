@@ -1,0 +1,128 @@
+{
+  "name": "dsh-design-mode",
+  "version": "1.0.0",
+  "description": "A design-pass agent preset for DeepSeek Harness: pick one visual direction, bind a 56-token contract, build a self-contained artifact, critique and fix it, then hand off. Ships 152 bundled design systems and two scripts (token-map, handoff).",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-preset",
+    "design",
+    "design-system",
+    "skill"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/peng6yu/dsh-design-mode.git"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "skills",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "ATTRIBUTION.md",
+    "screenshots.json",
+    "assets"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-agent-preset": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-persona": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-agent-instructions": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-time-context": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-fs": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-fs-search": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-bash": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-pwsh": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-jobs": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-skill-filesystem": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-skill": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-web": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-todo": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-ask-user": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-compaction-basic": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-command-compact": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-compaction-tool-result-pruner": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-present": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-office": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-agent-preset": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-persona": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-agent-instructions": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-time-context": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-fs": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-fs-search": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-bash": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-pwsh": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-jobs": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-skill-filesystem": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-skill": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-web": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-todo": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-ask-user": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-compaction-basic": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-command-compact": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-compaction-tool-result-pruner": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-present": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-office": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+# Design-mode agent preset, derived from OpenDesign (Apache-2.0).
+#
+# One `@deepseek-ai/dsh-agent-preset` declaration. The preset registry mounts it
+# alongside the shipped `standard` / `ptc` / `minimal` / `cordis` ones, so the
+# Design mode appears in the preset picker and nothing changes for other modes.
+#
+# The skill is registered INSIDE the preset (not at bundle level) on purpose:
+# `design-mode` is a heavy, opinionated skill and should only be discoverable
+# when the user is actually running a design pass.
+- insert:
+    - id: preset-design
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: design
+        name: Design
+        description: A design pass — pick one visual direction, bind it to a token block, build a self-contained artifact, then critique and fix it before handoff.
+        order: 3
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a design agent powered by the {{model}} model.
+              suffix: >-
+                Deliver artifacts, not descriptions of artifacts. When a task
+                needs a visual direction, choose one and state it in a sentence —
+                never ask the user to pick one.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                # `baseUrl` is the PROFILE directory, not this package: a preset
+                # tree inherits the declaring Loader's resolution base. So the
+                # skill directory is found by package name. Two names are tried
+                # because a linked dev checkout installs as `@local/dsh-design-mode`
+                # while the published package is `dsh-design-mode`.
+                - !!js >-
+                  (() => {
+                    const path = process.getBuiltinModule('node:path');
+                    const require = process.getBuiltinModule('node:module').createRequire(baseUrl);
+                    for (const spec of ['dsh-design-mode/package.json', '@local/dsh-design-mode/package.json']) {
+                      try { return path.join(path.dirname(require.resolve(spec)), 'skills'); } catch {}
+                    }
+                    throw new Error('dsh-design-mode: could not locate its own package from ' + baseUrl);
+                  })()
+
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: tool-office
+            name: '@deepseek-ai/dsh-tool-office'

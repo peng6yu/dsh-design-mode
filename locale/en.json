@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Design Mode",
+    "description": "Adds a Design mode to the composer's agent-preset picker: the agent resolves one visual direction on its own (never asks you to choose), pastes a 56-token :root contract into the artifact, builds a single self-contained HTML file, then critiques and fixes it in the same turn. Ships 152 design systems (Stripe, Linear, Vercel, Notion, Apple, brutalist, editorial, bento …) as DESIGN.md + tokens.css, plus two scripts: token-map (map your own tokens onto a system) and handoff (export PDF/PNG with a structural self-check). Other modes are unaffected; the skill card appears only while Design is selected. Requires DSH >= 0.2.2-rc.1.",
+    "detail": "docs/DETAIL.md"
+  }
+}
