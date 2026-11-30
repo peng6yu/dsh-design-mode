@@ -26,6 +26,12 @@ three palettes to choose from, and never described a design it did not build.
 
 ## What you get
 
+**It sits on top of Standard mode — it does not replace it.** Every Standard
+capability is still here: plan mode, subagents and workflows, goals, scheduled
+tasks, todo, web fetch, present, Office documents, plugin management, context
+compaction. Design adds a design pass and swaps the opening persona. Nothing you
+already use disappears.
+
 **A six-stage method** in the `design-mode` skill — direction → token binding →
 craft rules → compose → critique-and-fix → handoff. The skill card appears only
 while Design is selected; other presets never see it.

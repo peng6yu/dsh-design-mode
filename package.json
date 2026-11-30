@@ -1,7 +1,7 @@
 {
   "name": "dsh-design-mode",
-  "version": "1.0.1",
-  "description": "A design-pass agent preset for DeepSeek Harness: pick one visual direction, bind a 56-token contract, build a self-contained artifact, critique and fix it, then hand off. Ships 152 bundled design systems and two scripts (token-map, handoff).",
+  "version": "1.0.2",
+  "description": "A design-pass agent preset for DeepSeek Harness: Standard mode plus pick-one-direction design work — bind a 56-token contract, build a self-contained artifact, critique and fix it, then hand off. Ships 152 bundled design systems and two scripts (token-map, handoff).",
   "type": "module",
   "license": "MIT",
   "private": false,

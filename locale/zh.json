@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "设计模式",
-    "description": "在输入框的 agent 预设选择器里增加一个「设计模式」：agent 自己定一个视觉方向（不会让你挑），把 56 个 token 的 :root 契约原样贴进产物，产出一个可 file:// 直接打开的自包含 HTML，然后在同一轮里自查、修掉找到的问题。内置 152 套设计系统（Stripe、Linear、Vercel、Notion、Apple，以及 brutalist / editorial / bento 等）的 DESIGN.md + tokens.css，另带两个脚本：token-map（把你自己的 token 映射到某套系统）与 handoff（导出 PDF/PNG 并做结构自检）。其他模式不受影响；只有在选中设计模式时技能卡才会出现。需要 DSH >= 0.2.2-rc.1。",
+    "description": "在输入框的 agent 预设选择器里增加一个「设计模式」：在标准模式之上加一段设计流程——agent 自己定一个视觉方向（不会让你挑），把 56 个 token 的 :root 契约原样贴进产物，内置 152 套设计系统与两个脚本，并把成品导出为 PDF/PNG。",
     "detail": "docs/DETAIL.md"
   }
 }
